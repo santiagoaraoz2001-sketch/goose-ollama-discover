@@ -1,0 +1,48 @@
+[project]
+name = "goose-ollama-discover"
+version = "0.1.0"
+description = "MCP extension for Goose that auto-discovers local Ollama models and enables seamless model switching"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Santiago Araoz" },
+]
+keywords = ["goose", "ollama", "mcp", "llm", "model-discovery", "ai-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp[cli]>=1.25.0",
+    "requests>=2.32.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+goose-ollama-discover = "goose_ollama_discover:main"
+
+[project.urls]
+Homepage = "https://github.com/santiagoaraoz/goose-ollama-discover"
+Repository = "https://github.com/santiagoaraoz/goose-ollama-discover"
+Issues = "https://github.com/santiagoaraoz/goose-ollama-discover/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/goose_ollama_discover"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24.0", "httpx>=0.28.0"]
